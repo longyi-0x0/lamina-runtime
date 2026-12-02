@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/longyi-0x0/lamina-runtime.git"
+    "url": "git+https://github.com/longyi-0x0/lamina-runtime.git"
   },
   "bugs": {
     "url": "https://github.com/longyi-0x0/lamina-runtime/issues"
