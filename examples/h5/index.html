@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lamina H5 Example</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
+      body { margin: 0; background: #111827; color: #e5e7eb; }
+      main { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
+      .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+      button { border: 1px solid #4b5563; border-radius: 8px; background: #1f2937; color: inherit; padding: 9px 13px; cursor: pointer; }
+      button:hover { background: #374151; }
+      [data-region] { min-height: 260px; border: 1px solid #374151; border-radius: 12px; padding: 20px; background: #1f2937; }
+      [data-layer] { min-height: 220px; }
+      .muted { color: #9ca3af; }
+      code { color: #93c5fd; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Lamina H5 Runtime</h1>
+      <p class="muted">This example uses the core Runtime directly and renders Layer surfaces with DOM APIs.</p>
+      <div class="toolbar">
+        <button id="open-detail">Push detail</button>
+        <button id="pop">Pop</button>
+        <button id="open-editor">Attach independent editor</button>
+        <button id="move-editor">Move editor to the other Region</button>
+      </div>
+      <section>
+        <h2>Main Region</h2>
+        <div id="main-region" data-region="main"></div>
+      </section>
+      <section>
+        <h2>Tool Region</h2>
+        <div id="tool-region" data-region="tools"></div>
+      </section>
+      <p id="status" class="muted"></p>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
