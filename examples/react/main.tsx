@@ -6,16 +6,18 @@ import {
   OverlayRegion,
   Region,
   useLayer,
+  useOverlay,
   useRegion,
 } from "../../dist/react/index.js";
 
 function Home() {
   const region = useRegion();
   return (
-    <article>
+    <article data-testid="home-surface">
+      <p className="eyebrow">本地 Layer</p>
       <h2>首页</h2>
-      <p className="muted">此页面通过 JSX 声明，并位于主区域的导航栈中。</p>
-      <button onClick={() => region.push("detail", { projectId: "p-1" })}>打开详情</button>
+      <p className="muted">详情 Layer 覆盖后，首页仍会保持挂载。</p>
+      <button data-testid="open-detail" onClick={() => region.push("detail", { projectId: "p-1" })}>打开详情</button>
     </article>
   );
 }
@@ -23,11 +25,30 @@ function Home() {
 function Detail() {
   const region = useRegion();
   const layer = useLayer();
+  const projectId = (layer.params as { projectId?: string })?.projectId;
   return (
-    <article>
+    <article data-testid="detail-surface">
+      <p className="eyebrow">本地 Layer</p>
       <h2>详情</h2>
-      <p className="muted">项目：{String((layer.params as { projectId?: string })?.projectId)}</p>
-      <button onClick={() => region.pop()}>返回</button>
+      <p className="muted">项目：{projectId}</p>
+      <button data-testid="close-detail" onClick={() => region.pop()}>返回</button>
+    </article>
+  );
+}
+
+function OverlayButton() {
+  const overlay = useOverlay();
+  return <button data-testid="open-overlay" onClick={() => overlay.open(Overlay)}>打开浮层</button>;
+}
+
+function Overlay() {
+  const overlay = useOverlay();
+  const layer = useLayer();
+  return (
+    <article data-testid="overlay-surface" className="overlay">
+      <h2>浮层</h2>
+      <p className="muted">独立浮层 ID：{layer.id}</p>
+      <button data-testid="close-overlay" onClick={() => overlay.close(layer)}>关闭浮层</button>
     </article>
   );
 }
@@ -36,16 +57,16 @@ function App() {
   return (
     <NavigationProvider>
       <main>
-        <h1>Lamina React</h1>
-        <p className="muted">被覆盖的层仍保持挂载，只有栈顶层接收交互。</p>
-        <Region id="main">
-          <Layer name="home" default>
-            <Home />
-          </Layer>
-          <Layer name="detail">
-            <Detail />
-          </Layer>
-        </Region>
+        <h1>Lamina React 场景</h1>
+        <p className="muted">通过 React 声明体验本地导航和基于 Portal 的浮层区域。</p>
+        <div className="toolbar"><OverlayButton /></div>
+        <section className="region-panel">
+          <h2>主区域</h2>
+          <Region id="main">
+            <Layer name="home" default><Home /></Layer>
+            <Layer name="detail"><Detail /></Layer>
+          </Region>
+        </section>
         <OverlayRegion />
       </main>
     </NavigationProvider>

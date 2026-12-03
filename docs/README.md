@@ -23,3 +23,5 @@
 import { createNavigation, defineLayer } from "lamina-runtime/core";
 import { NavigationProvider, Region, Layer } from "lamina-runtime/react";
 ```
+
+- [测试体系](./testing.zh.md)

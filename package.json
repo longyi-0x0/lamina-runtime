@@ -39,6 +39,9 @@
     "dev:h5": "vite --config examples/h5/vite.config.js",
     "dev:react": "vite --config examples/react/vite.config.js",
     "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "pnpm run build && playwright test",
+    "test:all": "pnpm test && pnpm run test:e2e",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
@@ -48,6 +51,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "jsdom": "^26.0.0",
+    "@playwright/test": "^1.52.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tsup": "^8.5.0",

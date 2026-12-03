@@ -3,39 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lamina H5 示例</title>
+    <title>Lamina H5 运行时场景</title>
     <style>
-      :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
-      body { margin: 0; background: #111827; color: #e5e7eb; }
-      main { max-width: 860px; margin: 0 auto; padding: 40px 24px; }
-      .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
-      button { border: 1px solid #4b5563; border-radius: 8px; background: #1f2937; color: inherit; padding: 9px 13px; cursor: pointer; }
-      button:hover { background: #374151; }
-      [data-region] { min-height: 260px; border: 1px solid #374151; border-radius: 12px; padding: 20px; background: #1f2937; }
-      [data-layer] { min-height: 220px; }
-      .muted { color: #9ca3af; }
-      code { color: #93c5fd; }
+      :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #08111f; color: #e5eefc; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: radial-gradient(circle at top, #16345a, #08111f 55%); }
+      main { max-width: 1080px; margin: 0 auto; padding: 28px 18px 48px; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { margin-bottom: 8px; }
+      .muted { color: #95a9c7; }
+      .intro { max-width: 680px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+      .panel { border: 1px solid #28476b; border-radius: 16px; padding: 16px; background: rgba(15, 32, 56, .86); box-shadow: 0 18px 45px rgba(0,0,0,.18); }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+      button { border: 1px solid #416b9c; border-radius: 9px; background: #17345a; color: inherit; padding: 9px 12px; cursor: pointer; }
+      button:hover { background: #245184; }
+      [data-region] { min-height: 150px; border: 1px dashed #416b9c; border-radius: 12px; padding: 12px; }
+      article { padding: 6px; }
+      .surface-heading { display: flex; align-items: baseline; gap: 9px; }
+      .eyebrow { color: #70b7ff; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
+      code, pre { font-family: ui-monospace, SFMono-Regular, monospace; }
+      pre { margin: 0; max-height: 360px; overflow: auto; color: #b9d8ff; font-size: 12px; white-space: pre-wrap; }
+      .metric { font-size: 24px; font-weight: 700; }
+      @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } main { padding: 20px 12px 32px; } }
     </style>
   </head>
   <body>
     <main>
-      <h1>Lamina H5 运行时</h1>
-      <p class="muted">本示例直接使用核心运行时，并通过 DOM API 渲染层界面。</p>
-      <div class="toolbar">
-        <button id="open-detail">打开详情</button>
-        <button id="pop">返回</button>
-        <button id="open-editor">打开独立编辑器</button>
-        <button id="move-editor">将编辑器移至另一个区域</button>
+      <h1>Lamina H5 运行时场景</h1>
+      <p class="intro muted">通过本地区域、单例全局 Layer、独立生命周期、栈行为和可复现的状态检查，体验运行时的导航能力。</p>
+      <div class="toolbar" aria-label="运行时操作">
+        <button id="open-detail" data-testid="open-detail" type="button">打开详情</button>
+        <button id="pop" data-testid="pop" type="button">返回</button>
+        <button id="open-editor" data-testid="open-editor" type="button">在工具区打开编辑器</button>
+        <button id="move-editor" data-testid="move-editor" type="button">将编辑器移至主区</button>
+        <button id="reset" data-testid="reset" type="button">重置场景</button>
       </div>
-      <section>
-        <h2>主区域</h2>
-        <div id="main-region" data-region="main"></div>
-      </section>
-      <section>
-        <h2>工具区域</h2>
-        <div id="tool-region" data-region="tools"></div>
-      </section>
-      <p id="status" class="muted"></p>
+      <div class="grid">
+        <section class="panel"><h2>主区域 <span class="metric" id="main-stack">0</span></h2><div data-region="main"></div></section>
+        <section class="panel"><h2>工具区域 <span class="metric" id="tools-stack">0</span></h2><div data-region="tools"></div></section>
+        <section class="panel"><h2>最近事件</h2><pre id="event-log">暂无事件</pre></section>
+        <section class="panel"><h2>导航快照</h2><pre id="status" aria-label="导航快照"></pre></section>
+      </div>
     </main>
     <script type="module" src="./main.js"></script>
   </body>
