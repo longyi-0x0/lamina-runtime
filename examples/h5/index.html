@@ -19,6 +19,11 @@
       button { border: 1px solid #416b9c; border-radius: 9px; background: #17345a; color: inherit; padding: 9px 12px; cursor: pointer; }
       button:hover { background: #245184; }
       [data-region] { min-height: 150px; border: 1px dashed #416b9c; border-radius: 12px; padding: 12px; }
+      [data-region] > [data-active="false"] { display: none !important; }
+      [data-region="overlay"] { position: fixed; inset: 0; z-index: 10; min-height: 0; padding: 0; border: 0; border-radius: 0; pointer-events: none; }
+      [data-region="overlay"] > [data-active="true"] { pointer-events: auto; }
+      .overlay-surface { min-height: 100%; padding: 24px; background: rgba(2, 8, 23, .62); display: flex; align-items: flex-end; justify-content: center; }
+      .overlay-sheet { width: min(560px, 100%); padding: 22px; border: 1px solid #6b8fbd; border-radius: 18px 18px 0 0; background: #142b4c; box-shadow: 0 -12px 40px rgba(0,0,0,.35); }
       article { padding: 6px; }
       .surface-heading { display: flex; align-items: baseline; gap: 9px; }
       .eyebrow { color: #70b7ff; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
@@ -38,6 +43,11 @@
         <button id="open-editor" data-testid="open-editor" type="button">在工具区打开编辑器</button>
         <button id="move-editor" data-testid="move-editor" type="button">将编辑器移至主区</button>
         <button id="reset" data-testid="reset" type="button">重置场景</button>
+        <button id="open-terminal" data-testid="open-terminal" type="button">打开独立终端</button>
+        <button id="move-terminal" data-testid="move-terminal" type="button">将终端移至主区底部</button>
+        <button id="bring-editor-front" data-testid="bring-editor-front" type="button">编辑器置顶</button>
+        <button id="destroy-editor" data-testid="destroy-editor" type="button">销毁编辑器</button>
+        <button id="open-sheet" data-testid="open-sheet" type="button">打开半透明弹窗</button>
       </div>
       <div class="grid">
         <section class="panel"><h2>主区域 <span class="metric" id="main-stack">0</span></h2><div data-region="main"></div></section>
@@ -45,6 +55,7 @@
         <section class="panel"><h2>最近事件</h2><pre id="event-log">暂无事件</pre></section>
         <section class="panel"><h2>导航快照</h2><pre id="status" aria-label="导航快照"></pre></section>
       </div>
+      <div data-region="overlay" aria-label="浮层区域"></div>
     </main>
     <script type="module" src="./main.js"></script>
   </body>

@@ -3,15 +3,20 @@ import { createNavigation, defineLayer } from "../../dist/core/index.js";
 const navigation = createNavigation();
 const main = navigation.createRegion({ id: "main", name: "主区域" });
 const tools = navigation.createRegion({ id: "tools", name: "工具区域" });
+const overlay = navigation.createRegion({ id: "overlay", name: "浮层区域" });
 
 main.register({ id: "home", name: "home", scope: "local", instances: "multiple" });
 main.register({ id: "detail", name: "detail", scope: "local", instances: "multiple" });
 
 const editorDefinition = defineLayer({ id: "editor", name: "editor", instances: "single" });
+const terminalDefinition = defineLayer({ id: "terminal", name: "terminal", instances: "multiple" });
+const sheetDefinition = defineLayer({ id: "sheet", name: "sheet", instances: "multiple" });
 const factories = new Map();
 const surfaces = new Map();
 const events = [];
 let editor;
+const terminals = [];
+let homeLayer;
 let detailCount = 0;
 
 function record(event, data = {}) {
@@ -37,7 +42,7 @@ function surfaceFor(layerId, title, body, actions = [], testId) {
 
 function render() {
   const snapshot = navigation.getSnapshot();
-  for (const regionId of ["main", "tools"]) {
+  for (const regionId of ["main", "tools", "overlay"]) {
     const region = snapshot.regions[regionId];
     const host = document.querySelector(`[data-region="${regionId}"]`);
     if (!region || !host) continue;
@@ -55,6 +60,7 @@ function render() {
       if (!element) continue;
       element.hidden = placementId !== activePlacement;
       element.dataset.active = String(placementId === activePlacement);
+      element.setAttribute("aria-hidden", String(placementId !== activePlacement));
       if (element.parentElement !== host) host.appendChild(element);
     }
   }
@@ -72,12 +78,67 @@ function render() {
   document.querySelector("#tools-stack").textContent = String(snapshot.regions.tools?.stack.length ?? 0);
 }
 
+function openSheet() {
+  const sheet = navigation.createLayer(sheetDefinition, { openedAt: Date.now() });
+  factories.set(sheet.id, () => {
+    const element = surfaceFor(sheet.id, "半透明弹窗", "主区域仍然保持可见，浮层 Region 接收当前交互。", [
+      { label: "关闭弹窗", testId: "close-sheet", onClick: () => sheet.destroy() },
+    ], "sheet-surface");
+    element.classList.add("overlay-surface");
+    const content = element.querySelector(".surface-heading");
+    const body = document.createElement("div");
+    body.className = "overlay-sheet";
+    while (element.firstChild) body.appendChild(element.firstChild);
+    element.appendChild(body);
+    return element;
+  });
+  overlay.attach(sheet, { lifetime: "region" });
+  record("打开半透明弹窗", { layerId: sheet.id });
+  render();
+}
+
 function createHome() {
   const layer = main.push("home");
+  homeLayer = layer;
   factories.set(layer.id, () => surfaceFor(layer.id, "首页", "默认本地 Layer 已挂载到主区域。", [
     { label: "打开详情", testId: "surface-open-detail", onClick: openDetail },
   ], "home-surface"));
   record("打开首页", { layerId: layer.id });
+}
+
+function openTerminal() {
+  const terminal = navigation.createLayer(terminalDefinition, { session: terminals.length + 1 });
+  terminals.push(terminal);
+  factories.set(terminal.id, () => surfaceFor(terminal.id, "终端", `独立终端实例 ${terminals.length} 可以移动到其他区域。`, [
+    { label: "移至主区底部", testId: "surface-move-terminal", onClick: moveTerminal },
+  ], "terminal-surface"));
+  tools.attach(terminal, { lifetime: "independent" });
+  record("打开终端", { layerId: terminal.id });
+  render();
+}
+
+function moveTerminal() {
+  const terminal = terminals.at(-1);
+  if (!terminal || terminal.snapshot.status === "destroyed") return;
+  navigation.moveLayer(terminal.id, main.id, { position: "bottom" });
+  record("移动终端到底部", { layerId: terminal.id });
+  render();
+}
+
+function bringEditorFront() {
+  if (!editor?.snapshot.attachment) return;
+  navigation.bringToFront(editor.snapshot.attachment.regionId, editor.id);
+  record("编辑器置顶", { layerId: editor.id });
+  render();
+}
+
+function destroyEditor() {
+  if (!editor || editor.snapshot.status === "destroyed") return;
+  const layerId = editor.id;
+  editor.destroy();
+  editor = undefined;
+  record("销毁编辑器", { layerId });
+  render();
 }
 
 function openDetail() {
@@ -123,6 +184,8 @@ function reset() {
   events.splice(0);
   detailCount = 0;
   editor = undefined;
+  terminals.splice(0);
+  homeLayer = undefined;
   createHome();
   render();
 }
@@ -134,4 +197,9 @@ document.querySelector("#pop").addEventListener("click", popMain);
 document.querySelector("#open-editor").addEventListener("click", openEditor);
 document.querySelector("#move-editor").addEventListener("click", moveEditor);
 document.querySelector("#reset").addEventListener("click", reset);
+document.querySelector("#open-terminal").addEventListener("click", openTerminal);
+document.querySelector("#move-terminal").addEventListener("click", moveTerminal);
+document.querySelector("#bring-editor-front").addEventListener("click", bringEditorFront);
+document.querySelector("#destroy-editor").addEventListener("click", destroyEditor);
+document.querySelector("#open-sheet").addEventListener("click", openSheet);
 render();

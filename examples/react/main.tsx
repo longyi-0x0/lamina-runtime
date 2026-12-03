@@ -6,6 +6,7 @@ import {
   OverlayRegion,
   Region,
   useLayer,
+  useNavigation,
   useOverlay,
   useRegion,
 } from "../../dist/react/index.js";
@@ -24,6 +25,7 @@ function Home() {
 
 function Detail() {
   const region = useRegion();
+  const navigation = useNavigation();
   const layer = useLayer();
   const projectId = (layer.params as { projectId?: string })?.projectId;
   return (
@@ -32,7 +34,18 @@ function Detail() {
       <h2>详情</h2>
       <p className="muted">项目：{projectId}</p>
       <button data-testid="close-detail" onClick={() => region.pop()}>返回</button>
+      <button data-testid="open-files" onClick={() => navigation.getRegion("detail-content").push("files")}>打开文件</button>
     </article>
+  );
+}
+
+function Files() {
+  const region = useRegion();
+  return (
+    <section data-testid="files-content">
+      <h3>文件</h3>
+      <button data-testid="close-files" onClick={() => region.pop()}>返回概览</button>
+    </section>
   );
 }
 
@@ -65,6 +78,10 @@ function App() {
           <Region id="main">
             <Layer name="home" default><Home /></Layer>
             <Layer name="detail"><Detail /></Layer>
+          </Region>
+          <Region id="detail-content">
+            <Layer name="overview" default><section data-testid="detail-content"><h3>项目概览</h3></section></Layer>
+            <Layer name="files"><Files /></Layer>
           </Region>
         </section>
         <OverlayRegion />

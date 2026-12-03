@@ -8,7 +8,7 @@ Lamina 的测试按状态机、适配器和真实浏览器分层。每层验证�
 | --- | --- | --- | --- |
 | Core contract | Vitest | Region、Layer、Placement、生命周期、排序、错误、history adapter | `test/core.test.ts`、`test/core.lifecycle.test.ts` |
 | React adapter | Vitest + jsdom | JSX 声明、参数、覆盖挂载、OverlayRegion、DOM 可见性 | `test/react.test.tsx`、`test/react.interaction.test.tsx` |
-| Browser E2E | Playwright + Chromium | H5 和 React example 的真实点击、移动视口、跨 Region 流程 | `e2e/h5.spec.ts`、`e2e/react.spec.ts` |
+| Browser E2E | Playwright + Chromium | H5 和 React 示例的真实点击、移动视口、跨 Region、多实例、排序、销毁重建、半透明浮层和嵌套导航流程 | `e2e/h5.spec.ts`、`e2e/react.spec.ts` |
 | Human / device | 测试执行表 | 真机、微信容器、系统返回、弱网、视觉、字体和兼容性 | 发布前执行 |
 
 ## 人工执行表
