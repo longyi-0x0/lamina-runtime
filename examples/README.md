@@ -1,6 +1,6 @@
-# Examples
+# 示例
 
-Build the package first so the examples can import `dist`.
+先构建 npm 包，示例会从 `dist` 目录加载构建结果。
 
 ```bash
 npm run build
@@ -8,6 +8,4 @@ npm run dev:h5
 npm run dev:react
 ```
 
-For production example builds, run `npx vite build --config examples/h5/vite.config.js` or `npx vite build --config examples/react/vite.config.js`.
-
-The H5 example uses `lamina-runtime/core` concepts directly with DOM APIs. The React example uses `NavigationProvider`, `Region`, `Layer`, `useRegion` and `useLayer`.
+H5 示例直接使用 `lamina-runtime/core` 和 DOM API。React 示例使用 `NavigationProvider`、`Region`、`Layer`、`useRegion` 和 `useLayer`。

@@ -2,10 +2,10 @@
 
 ## 文档导航
 
-- [核心 API](./core.zh.md)
-- [React API](./react.zh.md)
-- [开发者使用方式](./usage.zh.md)
-- [H5 与 React 示例](../examples/README.zh.md)
+- [核心 API](./core.md)
+- [React API](./react.md)
+- [开发者使用方式](./usage.md)
+- [H5 与 React 示例](../examples/README.md)
 
 ## 核心模型
 

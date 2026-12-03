@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Lamina H5 Example</title>
+    <title>Lamina H5 示例</title>
     <style>
       :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
       body { margin: 0; background: #111827; color: #e5e7eb; }
@@ -19,20 +19,20 @@
   </head>
   <body>
     <main>
-      <h1>Lamina H5 Runtime</h1>
-      <p class="muted">This example uses the core Runtime directly and renders Layer surfaces with DOM APIs.</p>
+      <h1>Lamina H5 运行时</h1>
+      <p class="muted">本示例直接使用核心运行时，并通过 DOM API 渲染层界面。</p>
       <div class="toolbar">
-        <button id="open-detail">Push detail</button>
-        <button id="pop">Pop</button>
-        <button id="open-editor">Attach independent editor</button>
-        <button id="move-editor">Move editor to the other Region</button>
+        <button id="open-detail">打开详情</button>
+        <button id="pop">返回</button>
+        <button id="open-editor">打开独立编辑器</button>
+        <button id="move-editor">将编辑器移至另一个区域</button>
       </div>
       <section>
-        <h2>Main Region</h2>
+        <h2>主区域</h2>
         <div id="main-region" data-region="main"></div>
       </section>
       <section>
-        <h2>Tool Region</h2>
+        <h2>工具区域</h2>
         <div id="tool-region" data-region="tools"></div>
       </section>
       <p id="status" class="muted"></p>
