@@ -5,7 +5,7 @@ Lamina is a browser-first UI instance runtime. It manages Region navigation spac
 ## Install
 
 ```bash
-npm install lamina-runtime react react-dom
+pnpm add lamina-runtime react react-dom
 ```
 
 ## Core runtime
@@ -106,10 +106,10 @@ The core does not prescribe a URL shape. The adapter connects application-specif
 ## Development
 
 ```bash
-npm install
-npm run typecheck
-npm test
-npm run build
+pnpm install
+pnpm run typecheck
+pnpm test
+pnpm run build
 ```
 
 The package is currently an initial `0.1.0` implementation. The public API may still evolve before the first stable release.
