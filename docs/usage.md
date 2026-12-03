@@ -67,7 +67,7 @@ const Inspector = defineLayer({
 ## 示例
 
 ```bash
-npm run build
-npm run dev:h5
-npm run dev:react
+pnpm run build
+pnpm run dev:h5
+pnpm run dev:react
 ```

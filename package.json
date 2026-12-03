@@ -1,6 +1,7 @@
 {
   "name": "lamina-runtime",
   "version": "0.1.0",
+  "packageManager": "pnpm@10.30.3",
   "description": "A browser-first UI instance runtime with Region and Layer navigation.",
   "author": "Yuan Li <longyi.c@qq.com>",
   "license": "MIT",

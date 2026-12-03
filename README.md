@@ -5,13 +5,13 @@ Lamina 是一个面向浏览器的 UI 实例运行时。核心 Runtime 管理 Re
 ## 安装
 
 ```bash
-npm install lamina-runtime
+pnpm add lamina-runtime
 ```
 
 React 项目还需要安装 React 和 React DOM。
 
 ```bash
-npm install react react-dom
+pnpm add react react-dom
 ```
 
 ## 包入口
@@ -46,11 +46,11 @@ region.push("detail", { projectId: "p-1" });
 ## 开发命令
 
 ```bash
-npm run typecheck
-npm test
-npm run build
-npm run dev:h5
-npm run dev:react
+pnpm run typecheck
+pnpm test
+pnpm run build
+pnpm run dev:h5
+pnpm run dev:react
 ```
 
 ## 文档
